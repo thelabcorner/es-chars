@@ -2,7 +2,7 @@
   "repo": "es-chars",
   "title": "ESCHARS",
   "subtitle": "Native character and byte operations.",
-  "description": "Character-unit strips pass through a native boundary and emerge as aligned byte units.",
+  "description": "Four bytes move through the native bulk channel into two packed two-byte units, retaining all eight-bit patterns and returning to their initial grouping.",
   "versions": {
     "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
     "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
@@ -13,84 +13,190 @@
     1200,
     400
   ],
-  "duration": 8000,
+  "duration": 10000,
   "fps": 16,
-  "svgSha256": "28ddd43873a5cc463aaad22de0b3cbee00a9c39e74d0c551645d86f6fdea95b1",
-  "stillSha256": "d18ea57b1c1d3c9bf84bf60e7dfacbeb5e2da7459f91b6c40fa710bc76184197",
+  "svgSha256": "124b4a422662f2da282730b96e08ea668645e8a1ed95483426c3e3c2ab58720d",
+  "stillSha256": "d7df7625e7bf39dd262356894dbbe49af9cc1e4ba8fa99d13b17d74d8992dca0",
   "sieveReport": {
     "strategy": "hybrid",
     "objective": "playback",
-    "width": 216,
-    "height": 156,
-    "columns": 216,
-    "rows": 156,
-    "cells": 33696,
-    "intervals": 128,
-    "sampleCount": 4346784,
-    "durationMs": 8000,
+    "width": 320,
+    "height": 224,
+    "columns": 320,
+    "rows": 224,
+    "cells": 71680,
+    "intervals": 160,
+    "sampleCount": 11540480,
+    "durationMs": 10000,
     "fps": 16,
-    "bytes": 538019,
-    "staticCells": 30570,
-    "dynamicCells": 3126,
-    "changedCells": 11868,
+    "bytes": 1255495,
+    "staticCells": 55388,
+    "dynamicCells": 16292,
+    "changedCells": 70154,
     "loopSeamCells": 0,
-    "cohorts": 1470,
-    "tracks": 170,
-    "paths": 171,
-    "geometryCopies": 16627,
-    "selectionScore": 1234339,
+    "cohorts": 1711,
+    "tracks": 236,
+    "paths": 236,
+    "geometryCopies": 44024,
+    "selectionScore": 2222151,
     "candidateBytes": {
-      "frames": 2801759,
-      "cohorts": 551468,
-      "intervals": 418516,
-      "dyadic": 693677,
-      "hybrid": 538019
+      "cohorts": 932653,
+      "intervals": 1138645,
+      "dyadic": 2707117,
+      "hybrid": 1255495
     },
     "candidateMetrics": {
-      "frames": {
-        "bytes": 2801759,
-        "tracks": 1,
-        "paths": 2,
-        "geometryCopies": 101356,
-        "score": 11211132,
-        "peakVisibleTracks": 1
-      },
       "cohorts": {
-        "bytes": 551468,
-        "tracks": 1470,
-        "paths": 1471,
-        "geometryCopies": 3126,
-        "score": 6572588
+        "bytes": 932653,
+        "tracks": 1711,
+        "paths": 1711,
+        "geometryCopies": 16292,
+        "score": 7940909
       },
       "intervals": {
-        "bytes": 418516,
-        "tracks": 795,
-        "paths": 796,
-        "geometryCopies": 6960,
-        "score": 3674836,
-        "peakVisibleTracks": 215
+        "bytes": 1138645,
+        "tracks": 473,
+        "paths": 473,
+        "geometryCopies": 37833,
+        "score": 3076053,
+        "peakVisibleTracks": 54
       },
       "dyadic": {
-        "bytes": 693677,
-        "tracks": 147,
-        "paths": 148,
-        "geometryCopies": 22595,
-        "score": 1295789,
-        "peakVisibleTracks": 7
+        "bytes": 2707117,
+        "tracks": 139,
+        "paths": 139,
+        "geometryCopies": 97868,
+        "score": 3276461,
+        "peakVisibleTracks": 5
       },
       "hybrid": {
-        "bytes": 538019,
-        "tracks": 170,
-        "paths": 171,
-        "geometryCopies": 16627,
-        "score": 1234339,
-        "peakVisibleTracks": 29
+        "bytes": 1255495,
+        "tracks": 236,
+        "paths": 236,
+        "geometryCopies": 44024,
+        "score": 2222151,
+        "peakVisibleTracks": 18
       }
     },
-    "skippedCandidates": [],
-    "skipReasons": {},
+    "skippedCandidates": [
+      "frames"
+    ],
+    "skipReasons": {
+      "frames": "byte lower bound"
+    },
     "frameError": "zero at sampled grid states",
     "continuousError": "not certified"
   },
-  "phasorReport": null
+  "phasorReport": {
+    "status": "exact",
+    "guarantee": "structural-under-preconditions-not-browser-certified",
+    "effects": [
+      {
+        "target": "story-motion-1",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "width",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      }
+    ],
+    "bytes": 2555
+  },
+  "design": {
+    "revision": 4,
+    "language": "NCM Illustrator-inspired semantic workflow",
+    "conceptualNotProtocolTrace": true,
+    "semanticDescription": "Four bytes move through the native bulk channel into two packed two-byte units, retaining all eight-bit patterns and returning to their initial grouping.",
+    "artboard": [
+      320,
+      224
+    ],
+    "visibleText": "title and subtitle only",
+    "timeline": {
+      "in": [
+        0.06,
+        0.23
+      ],
+      "out": [
+        0.53,
+        0.69
+      ],
+      "event": [
+        0.23,
+        0.53
+      ],
+      "result": [
+        0.53,
+        0.82
+      ]
+    },
+    "proof": {
+      "bytes": [
+        65,
+        233,
+        33,
+        126
+      ],
+      "groups": [
+        [
+          65,
+          233
+        ],
+        [
+          33,
+          126
+        ]
+      ]
+    },
+    "stillPhase": 0.5625,
+    "cellPitch": 1
+  }
 }

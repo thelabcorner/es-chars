@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESCHARS. Native character and byte operations. Character-unit strips pass through a native boundary and emerge as aligned byte units." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESCHARS. Native character and byte operations. Four bytes move through the native bulk channel into two packed two-byte units, retaining all eight-bit patterns and returning to their initial grouping." width="100%">
 </picture>
 
 Native Character, Byte, and Edge-String Operations for Adobe ExtendScript (ES3)
