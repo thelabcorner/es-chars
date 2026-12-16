@@ -131,7 +131,7 @@ async function buildAccel() {
     return;
   }
   if (!existsSync(ESB64_MANIFEST)) {
-    console.log('[eschars-build] accel skipped: ESB64 v2 manifest missing (build ../esb64 first)');
+    console.log('[eschars-build] accel skipped: ESB64 manifest missing (build ../esb64 first)');
     return;
   }
   var packageInfo = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
@@ -140,6 +140,8 @@ async function buildAccel() {
   var mergeApi = await import(new URL('../espack/espack-merge.mjs', import.meta.url).href);
   var libraries = await import(new URL('../espack/espack-libraries.mjs', import.meta.url).href);
   var payload = readFileSync(dll);
+  var dependency=JSON.parse(readFileSync(ESB64_MANIFEST,'utf8'));
+  if(!dependency.libraries.some(function(l){return l.id==='esb64'&&l.version===esb64Package.version;}))throw Error('ESB64 manifest and package mismatch');
   var facadeText = readFileSync(join(DIST, 'ESCHARS.jsx'), 'utf8');
   var facadeOut = facadeText + '\n' + ACCELERATOR +
     '// ESCHARS.facade.jsx - ESPACK v2 activation adapter\n';
@@ -158,8 +160,8 @@ async function buildAccel() {
   });
   var ownManifest = api.makeManifest({
     bundleName: 'eschars', cacheDir: '',
-    payloads: [{ name: 'ESChars', version: '1', len: payload.length,
-      b64: payload.toString('base64'), fileName: 'ESChars_v1.dll' }],
+    payloads: [{ name: 'ESChars', version: '2', len: payload.length,
+      b64: payload.toString('base64'), fileName: 'ESChars_v2.dll' }],
     libraries: [library], entries: [{ id: 'eschars', range: '=' + packageInfo.version }],
     capabilities: [{ id: 'eschars.native', provider: 'eschars', mode: 'required',
       payloads: ['ESChars'], accel: null }]

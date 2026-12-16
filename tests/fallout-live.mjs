@@ -1,0 +1,8 @@
+import {join,dirname} from 'node:path';import {fileURLToPath} from 'node:url';import {createComToolRunner} from '../../extendscript-toolchain/src/comtool-compat.mjs';
+const root=dirname(dirname(fileURLToPath(import.meta.url))),COM=createComToolRunner({leaseWaitMs:5000});
+try{for(const name of ['ESCHARS.accel.jsx','ESCHARS.accel.min.jsx']){const path=join(root,'dist',name).replace(/\\/g,'/');const code=[
+'var g=$.global,names=["ESCHARS","ESB64","ESPAK","ESPACK","__ESPAK_LIBRARIES__","atob","btoa"],saved=[],i;for(i=0;i<names.length;i++)saved[i]=[Object.prototype.hasOwnProperty.call(g,names[i]),g[names[i]]];var folders=ExternalObject.searchFolders;',
+'try{for(i=0;i<names.length;i++)g[names[i]]=void 0;$.evalFile(new File('+JSON.stringify(path)+'));var a=g.ESCHARS,p=g.ESPAK,b=g.ESB64;',
+'var out={host:app.version,version:p.version,accel:p.config.accel.version,loaded:a.isLoaded(),nativeEnabled:a.espack.ok&&a.espack.mode==="native",crc:a.crc32("123456789"),codec:typeof b.utf8Decode==="function"};',
+'$.evalFile(new File('+JSON.stringify(path)+'));out.dedup=a===g.ESCHARS&&b===g.ESB64;return out;}finally{try{if(g.ESCHARS&&g.ESCHARS!==saved[0][1])g.ESCHARS.unload();}catch(e){}ExternalObject.searchFolders=folders;for(i=names.length-1;i>=0;i--){try{if(saved[i][0])g[names[i]]=saved[i][1];else delete g[names[i]];}catch(e){}}}'
+].join('\n');const r=await COM.run(['eval','--code',code],{timeoutMs:60000});console.log(name,JSON.stringify(r));const x=r.result;if(!r.ok||x.version!=='0.5.1'||x.accel!=='3'||!x.loaded||!x.nativeEnabled||x.crc!==3421780262||!x.codec||!x.dedup)throw Error('qualification failed');}}finally{await COM.close()}

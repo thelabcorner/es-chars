@@ -16,7 +16,7 @@ assert.deepEqual(manifest.libraries.map((lib) => lib.id), ['esb64', 'eschars'],
 
 const esb64Package = JSON.parse(readFileSync(new URL('../esb64/package.json', root), 'utf8'));
 const escharsPackage = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
-assert.equal(escharsPackage.version, '1.2.0');
+assert.equal(manifest.composer.version, JSON.parse(readFileSync(new URL('../espack/package.json', root),'utf8')).version);
 const esb64 = manifest.libraries[0];
 const eschars = manifest.libraries[1];
 assert.equal(esb64.version, esb64Package.version);
